@@ -1,17 +1,105 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>로또 번호 추첨기</title>
-  <link href='/style.css' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>헬스케어 메이트 - 운동 & 식단 기록기</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>로또 번호 추첨기</h1>
-    <div class="lotto-numbers" id="lotto-numbers"></div>
-    <button id="generate-btn">번호 생성</button>
+  <div class="app-container">
+    <header>
+      <h1>💪 Healthcare Mate</h1>
+      <p>오늘의 운동과 식단을 기록해보세요!</p>
+    </header>
+
+    <main>
+      <!-- 운동 기록 섹션 -->
+      <section class="card workout-section">
+        <h2>🏋️ 운동 기록</h2>
+        <div class="form-group">
+          <label for="body-part">운동 부위 선택</label>
+          <select id="body-part">
+            <option value="">부위를 선택하세요</option>
+            <option value="chest">가슴 (Chest)</option>
+            <option value="back">등 (Back)</option>
+            <option value="legs">하체 (Legs)</option>
+            <option value="shoulders">어깨 (Shoulders)</option>
+            <option value="arms">팔 (Arms)</option>
+            <option value="core">코어 (Core)</option>
+          </select>
+        </div>
+        
+        <div id="exercise-list-container" class="form-group hidden">
+          <label for="exercise-select">운동 선택</label>
+          <select id="exercise-select">
+            <!-- 자바스크립트로 동적 생성 -->
+          </select>
+          <button id="add-workout-btn" class="primary-btn">운동 추가</button>
+        </div>
+
+        <div class="list-display">
+          <h3>오늘의 운동 리스트</h3>
+          <ul id="workout-log">
+            <!-- 기록된 운동 목록 -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- 식단 기록 섹션 -->
+      <section class="card diet-section">
+        <h2>🥗 식단 기록</h2>
+        <form id="diet-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="food-name">음식 이름</label>
+              <input type="text" id="food-name" placeholder="예: 닭가슴살 샐러드" required>
+            </div>
+            <div class="form-group">
+              <label for="calories">칼로리 (kcal)</label>
+              <input type="number" id="calories" placeholder="0" required>
+            </div>
+            <div class="form-group">
+              <label for="carbs">탄수화물 (g)</label>
+              <input type="number" id="carbs" placeholder="0" required>
+            </div>
+            <div class="form-group">
+              <label for="protein">단백질 (g)</label>
+              <input type="number" id="protein" placeholder="0" required>
+            </div>
+            <div class="form-group">
+              <label for="fat">지방 (g)</label>
+              <input type="number" id="fat" placeholder="0" required>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">식단 추가</button>
+        </form>
+
+        <div class="diet-summary card-inner">
+          <h3>오늘의 총 영양 성분</h3>
+          <div class="summary-grid">
+            <div class="summary-item"><span>칼로리:</span> <strong id="total-calories">0</strong> kcal</div>
+            <div class="summary-item"><span>탄수화물:</span> <strong id="total-carbs">0</strong> g</div>
+            <div class="summary-item"><span>단백질:</span> <strong id="total-protein">0</strong> g</div>
+            <div class="summary-item"><span>지방:</span> <strong id="total-fat">0</strong> g</div>
+          </div>
+        </div>
+
+        <div class="list-display">
+          <h3>오늘의 식단 리스트</h3>
+          <ul id="diet-log">
+            <!-- 기록된 식단 목록 -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Healthcare Mate. All rights reserved.</p>
+      <button id="clear-data-btn" class="secondary-btn">모든 데이터 초기화</button>
+    </footer>
   </div>
-  <script defer type="text/javascript" src="/main.js"></script>
+
+  <script src="main.js"></script>
 </body>
 </html>
